@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diana — Kanye Concert</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100svh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.76)),
+    url('https://static.tkt.ge/img/5940a0f0-8aa7-4125-94e4-6cb4b3b811c1.jpeg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:#f5f5f5;
+  font-family:Arial, Helvetica, sans-serif;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:24px 14px;
+}
+
+.card{
+  width:min(100%,760px);
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.18);
+  padding:44px 24px;
+  background:rgba(0,0,0,0.58);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 70px rgba(0,0,0,0.75);
+  position:relative;
+}
+
+.badge{
+  display:inline-block;
+  border:1px solid #fff;
+  padding:8px 14px;
+  letter-spacing:3px;
+  font-size:12px;
+  margin-bottom:22px;
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(34px,8vw,78px);
+  line-height:0.95;
+  text-transform:uppercase;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+
+.question{
+  font-size:clamp(21px,5vw,42px);
+  margin-bottom:28px;
+  font-weight:bold;
+}
+
+.details{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:38px;
+}
+
+.detail{
+  border:1px solid rgba(255,255,255,0.25);
+  padding:12px 14px;
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+}
+
+.buttons{
+  min-height:150px;
+  position:relative;
+}
+
+button{
+  border:none;
+  padding:18px 42px;
+  font-size:23px;
+  font-weight:900;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  touch-action:manipulation;
+}
+
+#yesBtn{
+  background:#f5f5f5;
+  color:#000;
+  border:2px solid #f5f5f5;
+}
+
+#noBtn{
+  background:#000;
+  color:#f5f5f5;
+  border:2px solid #f5f5f5;
+  position:fixed;
+  z-index:20;
+  transition:left .18s ease, top .18s ease;
+}
+
+#message{
+  min-height:34px;
+  margin-top:16px;
+  font-size:22px;
+  font-weight:bold;
+  color:#fff;
+  letter-spacing:1px;
+}
+
+.success{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:#000;
+  color:#fff;
+  font-family:Arial, Helvetica, sans-serif;
+  padding:28px 16px;
+}
+
+.success h1{
+  font-size:clamp(42px,10vw,96px);
+  text-transform:uppercase;
+  letter-spacing:-3px;
+  line-height:1;
+}
+
+.success p{
+  margin-top:22px;
+  font-size:clamp(21px,5vw,42px);
+  font-weight:bold;
+}
+
+.ticket{
+  margin-top:34px;
+  border:1px solid #fff;
+  padding:18px 22px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:14px;
+}
+
+@media (max-width:480px){
+  body{
+    align-items:flex-start;
+    padding:18px 12px;
+  }
+
+  .card{
+    padding:32px 16px;
+    margin:0 auto;
+  }
+
+  .badge{
+    font-size:11px;
+    letter-spacing:2px;
+  }
+
+  h1{
+    font-size:42px;
+    letter-spacing:-1px;
+  }
+
+  .question{
+    font-size:25px;
+  }
+
+  .details{
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:30px;
+  }
+
+  .detail{
+    width:100%;
+    font-size:13px;
+  }
+
+  .buttons{
+    min-height:135px;
+  }
+
+  button{
+    padding:15px 30px;
+    font-size:20px;
+  }
+
+  #message{
+    font-size:19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="badge">12 June • Dinamo Arena</div>
+
+  <h1>Kanye West</h1>
+
+  <div class="question">
+    Will you come with me, Diana?
+  </div>
+
+  <div class="details">
+    <div class="detail">Concert: Kanye West</div>
+    <div class="detail">Location: Dinamo Arena</div>
+    <div class="detail">Date: 12 June</div>
+  </div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+function moveNoButton(){
+  message.textContent = "try again...";
+
+  const padding = 18;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  const x = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+  const y = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+window.addEventListener("load", function(){
+  const rect = yesBtn.getBoundingClientRect();
+  noBtn.style.left = Math.min(window.innerWidth - noBtn.offsetWidth - 18, rect.right + 18) + "px";
+  noBtn.style.top = rect.top + "px";
+});
+window.addEventListener("resize", moveNoButton);
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+noBtn.addEventListener("touchstart", function(e){
+  e.preventDefault();
+  moveNoButton();
+});
+
+yesBtn.addEventListener("click", function(){
+  document.body.innerHTML = `
+    <div class="success">
+      <h1>See you at the concert ❤️</h1>
+      <p>Kanye West — Dinamo Arena</p>
+      <div class="ticket">12 June • Diana + Me</div>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
